@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Campanha de Arrecadação</title>
+    <!-- Carrega o Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter para todo o corpo da página */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Fundo cinza claro */
+        }
+        /* Estilos para a barra de progresso */
+        .progress-bar {
+            width: 0%; /* Largura inicial da barra de progresso */
+            transition: width 0.5s ease-in-out; /* Transição suave para a largura */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Cabeçalho da Página -->
+    <header class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Ajude Nosso Presidente</h1>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="#sobre" class="hover:text-blue-200">Sobre</a></li>
+                    <li><a href="#como-ajudar" class="hover:text-blue-200">Como Ajudar</a></li>
+                    <li><a href="#contato" class="hover:text-blue-200">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Principal da Landing Page -->
+    <main class="flex-grow container mx-auto p-6 flex flex-col items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-3xl w-full text-center">
+            <!-- Título da Campanha -->
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-4">⚠️BOLSONARO É CONDENADO A USAR TORNOZELEIRA ELETRÔNICA⚠️</h2>
+            <!-- Descrição da Campanha -->
+            <p class="text-lg text-gray-700 mb-6">
+                Nosso herói precisa de nós mais do que nunca, com essa condição INJUSTA, precisamos arrecadar doações para manter nosso Patriota com dignidade.
+            </p>
+
+            <!-- Imagem ou Vídeo da Campanha -->
+            <div class="mb-6">
+                <!-- Placeholder para imagem. Substitua o src pela URL da sua imagem. -->
+                <img src="bolsonarope.avif"
+                     alt="Imagem relacionada à campanha"
+                     class="w-full rounded-lg shadow-md mx-auto">
+                <!-- Se preferir um vídeo, use a tag <video> ou um embed do YouTube/Vimeo -->
+                <!-- <iframe class="w-full h-96 rounded-lg shadow-md mx-auto" src="URL_DO_SEU_VIDEO" frameborder="0" allowfullscreen></iframe> -->
+            </div>
+
+            <!-- Seção de Progresso da Arrecadação -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-3">Progresso da Arrecadação</h3>
+                <div class="bg-gray-200 rounded-full h-6 mb-2 overflow-hidden">
+                    <div id="progressBarFill" class="progress-bar bg-green-500 h-full rounded-full flex items-center justify-center text-sm font-bold text-white" style="width: 0%;">
+                        <span id="progressPercentage">0%</span>
+                    </div>
+                </div>
+                <p class="text-gray-600">
+                    <span id="currentAmount" class="font-bold text-green-600">R$ 0,00</span> arrecadados de <span id="targetAmount" class="font-bold">R$ 10.000,00</span>
+                </p>
+            </div>
+
+            <!-- Botão de Doação -->
+            <button id="donateButton"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-full text-xl shadow-lg transform transition duration-300 hover:scale-105">
+                Doe R$30,00 ou mais Agora!
+            </button>
+
+            <!-- Chamada para Compartilhamento -->
+            <div class="mt-8 text-gray-700">
+                <p class="mb-3">Ajude-nos a alcançar nossa meta! Compartilhe esta campanha para também apoia nossa nação:</p>
+                <div class="flex justify-center space-x-4">
+                    <!-- Ícones de compartilhamento (exemplo com placeholders) -->
+                    <a href="#" class="text-blue-500 hover:text-blue-700 text-3xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" class="text-blue-400 hover:text-blue-600 text-3xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" class="text-green-500 hover:text-green-700 text-3xl"><i class="fab fa-whatsapp-square"></i></a>
+                    <a href="#" class="text-red-500 hover:text-red-700 text-3xl"><i class="fab fa-instagram-square"></i></a>
+                </div>
+                <!-- Para usar os ícones, você precisaria incluir a biblioteca Font Awesome no <head> -->
+                <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé da Página -->
+    <footer class="bg-gray-800 text-white p-4 text-center mt-auto">
+        <div class="container mx-auto">
+            <p>&copy; 2025 Bolsonaro. Todos os direitos reservados.</p>
+            <p class="text-sm mt-2">
+                <a href="#" class="text-gray-400 hover:text-white">Política de Privacidade</a> |
+                <a href="#" class="text-gray-400 hover:text-white">Termos de Uso</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Script para simular o progresso da arrecadação
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBarFill = document.getElementById('progressBarFill');
+            const progressPercentage = document.getElementById('progressPercentage');
+            const currentAmountSpan = document.getElementById('currentAmount');
+            const targetAmountSpan = document.getElementById('targetAmount');
+            const donateButton = document.getElementById('donateButton');
+
+            // Valores de exemplo (você substituiria estes por dados reais de um backend)
+            let currentAmount = 9771.00; // Valor atual arrecadado
+            const targetAmount = 10000.00; // Meta de arrecadação
+
+            // Função para atualizar a barra de progresso e os textos
+            function updateProgressBar() {
+                const percentage = (currentAmount / targetAmount) * 100;
+                progressBarFill.style.width = `${percentage}%`;
+                progressPercentage.textContent = `${Math.round(percentage)}%`;
+                currentAmountSpan.textContent = `R$ ${currentAmount.toFixed(2).replace('.', ',')}`;
+                targetAmountSpan.textContent = `R$ ${targetAmount.toFixed(2).replace('.', ',')}`;
+
+                // Ajusta a cor do texto da porcentagem para contraste
+                if (percentage > 50) {
+                    progressBarFill.classList.remove('text-black');
+                    progressBarFill.classList.add('text-white');
+                } else {
+                    progressBarFill.classList.remove('text-white');
+                    progressBarFill.classList.add('text-black');
+                }
+            }
+
+            // Chama a função de atualização ao carregar a página
+            updateProgressBar();
+
+            // Adiciona um evento ao botão de doação (apenas para demonstração)
+            // Em uma aplicação real, este botão levaria a um formulário de pagamento
+            donateButton.addEventListener('click', () => {
+                // Simula uma doação de R$ 100,00
+                // currentAmount += 100;
+                // if (currentAmount > targetAmount) {
+                //     currentAmount = targetAmount; // Não ultrapassa a meta
+                // }
+                // updateProgressBar();
+                alert('Obrigado por sua intenção de doar! Em uma aplicação real, você seria redirecionado para uma página de pagamento segura.');
+                // Em uma aplicação real, você integraria aqui um serviço de pagamento (ex: PayPal, PagSeguro, Stripe)
+            });
+        });
+    </script>
+</body>
+</html>
